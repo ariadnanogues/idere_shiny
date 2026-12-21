@@ -45,3 +45,44 @@ FONDO_MAPA <- "Esri.WorldGrayCanvas"
 PALETA_MAPAS <- c("#FFF7F3", "#FDE0DD", "#FCC5C0", "#FA9FB5", "#F768A1",
                   "#f7488e", "#e62572", "#e01466", "#49006A")
 
+
+################################################################################
+
+### ESTÉTICA
+
+
+tema_curso <- bs_theme(
+  version = 5, bg = COLOR_FONDO, fg = COLOR_TEXTO,
+  primary = COLOR_PRINCIPAL, secondary = COLOR_SECUNDARIO,
+  base_font    = font_google(FUENTE_TEXTO,   local = FALSE),
+  heading_font = font_google(FUENTE_TITULOS, local = FALSE),
+  "navbar-bg"  = COLOR_NAVEGACION
+)
+
+
+################################################################################
+
+### CÓDIGO ESTÁTICO
+
+
+## Importamos la base de datos y filtramos las filas que no corresponden a 
+## ningún departamento
+
+IDERE <- read_excel(here("datos", "datos_idere_uy.xlsx")) 
+IDERE <- filter(IDERE, !Departamento %in% c("Promedio", "Máximo", "Mínimo"))
+
+departamentos <- sort(unique(IDERE$Departamento)) ## Vector con los departamentos
+anios <- sort(unique(IDERE$Anio)) ## Vector con los años
+
+
+indicadores_educacion <- c("Educación",
+                           "Alfabetismo",
+                           "Accesos a estudios terciarios",
+                           "Asistencia a educación Inicial",
+                           "Años de educación promedio",
+                           "Promoción Educación Media CB")
+
+options(shiny.sanitize.errors = FALSE)
+
+
+
