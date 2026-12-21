@@ -138,3 +138,16 @@ panel_educacion <- layout_columns( ## Creamos la pestaña "Educación"
       plotlyOutput("evolucion_educacion", width = "100%", height = ALTO_GRAFICO_LINEA))
 )
 
+### BARRA DE NAVEGACIÓN Y PESTAÑA "EDUCACIÓN"
+
+ui <- page_navbar(
+  title = TITULO,
+  theme = tema_curso,
+  sidebar = barra,
+  fillable = FALSE,
+  navbar_options = navbar_options(theme = "dark"),
+  
+  nav_panel("Educación",
+            h2(strong("Educación")), panel_educacion)
+)
+
