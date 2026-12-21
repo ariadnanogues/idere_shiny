@@ -201,3 +201,41 @@ server <- function(input, output, session) {
   })                              ## pasar el cursor por arriba de las barras 
   
   
+  
+### MAPA CON VALORES POR DEPARTAMENTO
+  
+  ## Cargamos los datos del mapa del paquete geouy - se cargan en el server para no sobrecargar el inicio de la app
+  departamentos_mapa <- reactive({ 
+    mapa <- geouy::load_geouy("Departamentos", crs = 4326)
+    
+    mapa$clave <- toupper(
+      iconv(mapa$nombre, from = "UTF-8", to = "ASCII//TRANSLIT"))
+    
+    mapa
+  })
+  
+  ## Creamos el mapa con los departamentos coloreados según el valor del indicador 
+  output$mapa_educacion <- renderLeaflet({ 
+    d <- datos()
+    d$clave <- toupper(iconv(d$Departamento, from = "UTF-8", to = "ASCII//TRANSLIT"))
+    
+    mapa <- left_join(
+      departamentos_mapa(),
+      d[, c("clave", "valor")],
+      by = "clave")
+    
+    ## Seleccionamos las características estéticas del mapa
+    colores <- colorNumeric(PALETA_MAPAS, domain = c(0, 1), na.color = "transparent") 
+    
+    leaflet(mapa) |> 
+      addProviderTiles(FONDO_MAPA) |>
+      addPolygons(
+        fillColor = ~colores(valor), 
+        color = "white",
+        weight = 1,
+        fillOpacity = 0.8,
+        label = ~paste0(nombre, ": ", ifelse(is.na(valor), "sin dato", round(valor, 3)))) |>
+      addLegend(pal = colores, values = c(0, 1), title = unique(d$indicador)[1],
+                position = "bottomright")
+  })
+  
