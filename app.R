@@ -86,3 +86,30 @@ options(shiny.sanitize.errors = FALSE)
 
 
 
+################################################################################
+
+### INTERFAZ (UI)
+
+
+### BARRA LATERAL PLEGABLE
+
+## Creamos la barra lateral con los controles
+barra <- sidebar( 
+  title = h4(strong("Filtros")),
+  position = LADO_BARRA,
+  
+  ## Creamos el slider para seleccionar el año 
+  sliderInput("anios", "Año:", 
+              min = min(anios), max = max(anios), value = max(anios), step = 1, sep = ""),
+  
+  ## Creamos el desplegable para elegir el indicador
+  selectInput("dimension", "Indicador:", 
+              choices = indicadores_educacion,
+              selected = "Educación"),
+  
+  
+  p("Los valores del IDERE se expresan entre 0 y 1."), 
+  
+  ## Creamos el botón para aplicar los filtros si USAR_BOTON es TRUE
+  if (USAR_BOTON) {actionButton("aplicar", "Aplicar filtros", class = "btn-primary")}  
+)   
