@@ -159,7 +159,7 @@ ui <- page_navbar(
 
 server <- function(input, output, session) {
   
-  ## Esta reactividad filtra los datos según el año y dimensión seleccionadas  
+  ## Generamos la reactividad de los datos según el año y dimensión seleccionadas  
   datos_filtrados <- reactive({ 
     req(input$anios)
     req(input$dimension)
@@ -175,5 +175,29 @@ server <- function(input, output, session) {
     d
   })
   
+  datos_con_boton <- eventReactive(input$aplicar, { ## Guarda los datos filtrados al pulsar el botón
+    datos_filtrados()
+  }, ignoreNULL = FALSE)
+  
+  
+  if (USAR_BOTON) { ## Los datos se actualizan al presionar el botón 
+    datos <- datos_con_boton
+  } else {
+    datos <- datos_filtrados
+  }
+ 
+
+### GRÁFICO DE BARRAS HORIZONTALES
+  
+  ## Creamos el gráfico de barras horizontales
+  output$grafico_educacion <- renderPlotly({ 
+    ## El eje de y se ordena según el valor del indicador
+    l <- ggplot(datos(), aes(x = valor, y = reorder(Departamento, valor), 
+                             text = valor)) +
+      geom_col(fill = COLOR_PRINCIPAL) +
+      labs(x = "Valor IDERE (0-1)", y = "Departamento") + ## Seleccionamos las varibles para cada eje
+      TEMA_GRAFICO
+    ggplotly(l, tooltip = "text") ## Generamos el la etiqueta reactiva al  
+  })                              ## pasar el cursor por arriba de las barras 
   
   
