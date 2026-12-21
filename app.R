@@ -113,3 +113,28 @@ barra <- sidebar(
   ## Creamos el botón para aplicar los filtros si USAR_BOTON es TRUE
   if (USAR_BOTON) {actionButton("aplicar", "Aplicar filtros", class = "btn-primary")}  
 )   
+
+
+### CONTENIDO DE LA PESTAÑA "EDUCACIÓN"
+
+panel_educacion <- layout_columns( ## Creamos la pestaña "Educación"
+  col_widths = c(6, 6, 12, 12),
+  div(h4("Mapa según valor del indicador por departamento"), ## Creamos la sección del mapa 
+      leafletOutput("mapa_educacion", height = ALTO_GRAFICO)),
+  
+  div(h4("Puntaje por departamento"), ## Creamos la sección del gráfico de barras    
+      plotlyOutput("grafico_educacion", height = ALTO_GRAFICO)),   
+  
+  hr(),
+  
+  div(h4("Evolución del indicador por departamento"), ## Creamos la sección del gráfico de evolución
+      selectInput("departamentos_evolucion", "Seleccionar departamentos:", ## Creamos un desplegable para seleccionar 
+                  choices = departamentos,                                 ## los departamentos mostrados en el gráfico 
+                  selected = c("Montevideo", "Canelones", "Maldonado"),
+                  multiple = TRUE),
+      
+      br(),
+      
+      plotlyOutput("evolucion_educacion", width = "100%", height = ALTO_GRAFICO_LINEA))
+)
+
