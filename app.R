@@ -151,3 +151,29 @@ ui <- page_navbar(
             h2(strong("Educación")), panel_educacion)
 )
 
+
+################################################################################
+
+### SERVIDOR (SERVER)
+
+
+server <- function(input, output, session) {
+  
+  ## Esta reactividad filtra los datos según el año y dimensión seleccionadas  
+  datos_filtrados <- reactive({ 
+    req(input$anios)
+    req(input$dimension)
+    
+    d <- IDERE[IDERE$Anio == input$anios, ]
+    
+    d$valor <- d[[input$dimension]] ## Guarda los valores de la dimensión seleccionada
+    
+    
+    d$indicador <- input$dimension ## Guarda el indicador para usarlo en el título
+    
+    req(nrow(d) > 0)
+    d
+  })
+  
+  
+  
