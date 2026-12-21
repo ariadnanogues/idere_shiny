@@ -239,3 +239,45 @@ server <- function(input, output, session) {
                 position = "bottomright")
   })
   
+  
+  
+### GRÁFICO DE EVOLUCIÓN 
+  
+  ## Creamos un gráfico de líneas que muestre la evolución del valor del indicador por departamento
+  output$evolucion_educacion <- renderPlotly({ 
+    req(input$departamentos_evolucion) ## Generamos la reactividad
+    indicador <- datos()$indicador[1]
+    d <- IDERE[
+      IDERE$Departamento %in% input$departamentos_evolucion,]
+    d$valor <- d[[indicador]]
+    grafico <- ggplot(d,
+                      aes(
+                        x = Anio,
+                        y = valor,
+                        colour = Departamento,
+                        group = Departamento)) +
+      geom_line() + ## Seleccionamos el tipo de gráfico 
+      geom_point() +
+      scale_x_continuous(breaks = anios) +
+      labs(
+        x = "Año",
+        y = "Puntaje IDERE",
+        colour = "Departamento") +
+      TEMA_GRAFICO
+    
+    ggplotly(grafico)})
+  
+  
+}
+
+################################################################################
+
+### ARRANCAR LA APP
+
+
+shinyApp(ui = ui, server = server)
+
+
+
+
+
