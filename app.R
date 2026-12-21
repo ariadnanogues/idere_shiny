@@ -107,11 +107,11 @@ barra <- sidebar(
               choices = indicadores_educacion,
               selected = "Educación"),
   
+  ## Creamos el botón para aplicar los filtros si USAR_BOTON es TRUE
+  if (USAR_BOTON) {actionButton("aplicar", "Aplicar filtros", class = "btn-primary")},
   
   p("Los valores del IDERE se expresan entre 0 y 1."), 
-  
-  ## Creamos el botón para aplicar los filtros si USAR_BOTON es TRUE
-  if (USAR_BOTON) {actionButton("aplicar", "Aplicar filtros", class = "btn-primary")}  
+  hr(),
 )   
 
 
@@ -122,7 +122,7 @@ panel_educacion <- layout_columns( ## Creamos la pestaña "Educación"
   div(h4("Mapa según valor del indicador por departamento"), ## Creamos la sección del mapa 
       leafletOutput("mapa_educacion", height = ALTO_GRAFICO)),
   
-  div(h4("Puntaje por departamento"), ## Creamos la sección del gráfico de barras    
+  div(h4("Valor del indicador por departamento"), ## Creamos la sección del gráfico de barras    
       plotlyOutput("grafico_educacion", height = ALTO_GRAFICO)),   
   
   hr(),
@@ -148,8 +148,19 @@ ui <- page_navbar(
   navbar_options = navbar_options(theme = "dark"),
   
   nav_panel("Educación",
-            h2(strong("Educación")), panel_educacion)
-)
+            h2(strong("Educación")),
+            p(em("Fuente: elaboración propia a partir del Conjunto de datos del
+                 Índice de Desarrollo Regional (2006-2022).")), 
+            panel_educacion),
+  
+  nav_panel("Fuentes",
+            h2(strong("Acerca de los datos utilizados para la app")),
+            p("Fuente: Rodríguez Miranda, Adrian; Centurión, Irene; Pérez Fernández, 
+              Martín (2025), Conjunto de datos del Índice 
+              de Desarrollo Regional de Uruguay 2006-2022,
+              Repositorio de datos abiertos de investigación de Uruguay.
+              Enlace: https://doi.org/10.60895/REDATA/AZDJPJ,")
+))
 
 
 ################################################################################
